@@ -7,7 +7,10 @@
 <div class="stats"><div class="stat"><b id="s1">0</b><span class="mut">Komite</span></div><div class="stat"><b id="s2">0</b><span class="mut">Koltuk</span></div><div class="stat"><b id="s3">0</b><span class="mut">Dolu Koltuk</span></div></div></header>
 <section id="komiteler"><h2>Komiteler</h2><div class="bar2"><input id="q" placeholder="Komite ara…"><button class="chip on" data-f="all">Tümü</button><button class="chip" data-f="free">Boş koltuk var</button><button class="chip" data-f="guide">Study guide var</button></div>
 <div class="grid" id="list"><p class="empty">Yükleniyor…</p></div></section></div>
-<div class="modal" id="m"><div class="sheet" id="sheet"></div></div><script>const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+<div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
+<audio id="bgm" src="muzik.mp3" autoplay loop></audio>
+<script>const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bgm=document.getElementById('bgm');const playBgm=()=>{bgm.play().then(()=>['click','touchstart','keydown'].forEach(ev=>removeEventListener(ev,playBgm))).catch(()=>{})};playBgm();['click','touchstart','keydown'].forEach(ev=>addEventListener(ev,playBgm));
 async function api(path,opt={}){const h={...(opt.headers||{})};const t=sessionStorage.getItem('tok');if(t)h.authorization='Bearer '+t;
 if(opt.json){h['content-type']='application/json';opt.body=JSON.stringify(opt.json)}
 const r=await fetch('/api/'+path,{...opt,headers:h});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Hata');return d}
